@@ -6,5 +6,5 @@ void ExpandSymbol(const string& symbol,
                   const Grammar& grammar,
                   RandomGenerator& random,
                   vector<string>& output) {
-  // TODO: Implement
+  int i = 0;
 }

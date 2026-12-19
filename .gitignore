@@ -1,5 +1,14 @@
+<<<<<<< HEAD
 run_tests
 *.o
 *.exe
 *_test
 *~
+=======
+run_tests
+*.o
+*.exe
+*_test
+*~
+.DS_Store
+>>>>>>> upstream/main

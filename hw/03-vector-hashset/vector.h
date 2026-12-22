@@ -68,7 +68,13 @@ typedef void (*VectorFreeFunction)(void *elemAddr);
  */
 
 typedef struct {
-  // TODO: Add your fields here.
+  void *elems;
+  int elem_len;
+  int allocated_len;
+  int capacity_add;
+  int logical_len;
+  VectorFreeFunction freeFn;
+  
 } Vector;
 
 /**

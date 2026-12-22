@@ -73,7 +73,13 @@ typedef void (*HashSetFreeFunction)(void *elemAddr);
  */
 
 typedef struct {
-  // TODO: Add your fields here.
+  Vector *buckets;
+  int elem_len;
+  int size;
+  int bucketsLength;
+  HashSetHashFunction hashfn;
+  HashSetCompareFunction comparefn;
+  HashSetFreeFunction freefn;
 } HashSet;
 
 /**

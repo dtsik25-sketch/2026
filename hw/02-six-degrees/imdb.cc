@@ -160,12 +160,13 @@ bool IMDB::getCast(const Film& movie,
     }
     read += 1;
     int year = *read;
+    year += 1900;
 
     //If we've found our movie, get the cast
     if(Film{title, year} == movie) {
       //Read how many actors this movie has
       int bytesSoFar = (char*)read - (char*)ptr;
-      const short* actorCountPtr = (short*)((char*)read + ((bytesSoFar % 2 == 0) ? 1 : 2));
+      const short* actorCountPtr = (short*)((char*)read + ((bytesSoFar % 2 == 0) ? 2 : 1));
       
       //Get the pointer to the first actor offset
       bytesSoFar = (char*)actorCountPtr - (char*)ptr + 2;

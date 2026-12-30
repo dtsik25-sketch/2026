@@ -26,14 +26,13 @@ typedef struct {
 
 void* sum(void * args) {
     Args * a = (Args*)args;
-
+    int result = 0;
     for(int i = a->startIndex; i < a->startIndex + STEP_SIZE; i++) {
-        pthread_mutex_lock(a->lock);
-        *(a->sum) += a->arr[i];
-        pthread_mutex_unlock(a->lock);
-        printf("Thread %d added %d to the sum\n", a->threadId, a->arr[i]);
+        result += a->arr[i];
     }
-
+    for(int i = a->startIndex; i < a->startIndex + STEP_SIZE; i++) {
+        a->sum = result;
+    }
     return NULL;
 }
 

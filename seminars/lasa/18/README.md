@@ -23,6 +23,7 @@ arr_sum_with_chunks.c:
 
 
 
+
 arr_sum_with_local_sums.c:
 
 ეს არის წინა ამოხსნის გაუმჯობესება დროის მხრივ:

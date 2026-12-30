@@ -3,102 +3,97 @@
 call main
 
 ########## YOUR CODE STARTS HERE ##########
-#ski
-#ra
+
 off_piste:
-addi sp, sp, -4
-sw ra, 0(sp)
+  lw a0, 0(sp)
+  lb a1, 14(a0)   #ski->style
 
-lw a0, 4(sp) # ski
-lb a1, 14(a0) # ski->style
+  li a0, 0
+  bne a1, a0, ELSE   #ski->style != 0
+    li a0, -1  #a0 = -1
+    ret
+  ELSE:
+    lw a0, 0(sp)
+    lw a1, 4(a0)  #ski->boots[1]
 
-bne a1, x0, ELSE
-# return -1;
-li a0, -1
-lw ra, 0(sp)
-addi sp, sp, 4
-ret
+    lw a2, 8(a0) #(char*)ski->bindings
+    lb a2, 1(a2) #((char *)ski->bindings + 1)
 
-ELSE:
-# return ski->boots[1] + *((char *)ski->bindings + 1);
-# ski->boots[1]
-lw a0, 4(sp) # ski
-lw a1, 4(a0) # ski->boots[1]
+    add a0, a1, a2
+    ret
 
-lw a2, 8(a0) # ski->bindings
-addi a2, a2, 1 # ((char *)ski->bindings + 1);
-lb a3, 0(a2) # *((char *)ski->bindings + 1);
-
-add a0, a1, a3
-lw ra, 0(sp)
-addi sp, sp, 4
-ret
-
-# trail
-# people - short
-# ski
-# ra
-# result
-# i
 start_skiing:
-########## implement start_skiing here ##########
-addi sp, sp, -4
-sw ra, 0(sp)
+  addi sp, sp, -4
+  sw ra, 0(sp)
 
-# int result = 0;
-addi sp, sp, -4
-sw x0, 0(sp)
+  addi sp, sp, -4
+  li a0, 0
+  sw a0, 0(sp) #int result = 0;
 
-# int i = 0;
-addi sp, sp, -4
-sw x0, 0(sp)
+  addi sp, sp, -4
+  sw a0, 0(sp)  #int i = 0
 
-LOOP:
-# i < people
-lw a0, 0(sp) # i
-lh a1, 16(sp) # people
+  addi sp, sp, -2
+  lh a0, 18(sp)
+  sh a0, 0(sp)   #people
 
-bge a0, a1, END
-# result += skis[i].radius + trail(skis + i);
-lw a1, 12(sp) # skis 
-li a2, 15
-mul a2, a2, a0 # i * sizeof(Ski)
+  loop:
+    lw a0, 2(sp)
+    lh a1, 0(sp)
+    bge a0, a1, END   #if i >= people
 
-add a1, a1, a2 # skis + i
-lw a3, 18(sp) # trail
+    lw a0, 14(sp)  # ski
 
-addi sp, sp, -4
-sw a1, 0(sp)
-jalr a3
-addi sp, sp, 4
+    li a1, 15
+    lw a2, 2(sp)
 
-# skis[i].radius
-lw a1, 0(sp) # i
-lw a2, 12(sp) # skis
-li a3, 15
-mul a3, a3, a1 # i *sizeof(ski)
-add a2, a2, a3 # &skis[i]
-lh a3, 12(a2) # skis[i].radius
+    mul a1, a1, a2  #i * 15
+    add a0, a0, a1
 
-add a0, a0, a3 # skis[i].radius + trail(skis + i)
-lw a1, 4(sp) # result 
-add a1, a1, a0 # result + skis[i].radius + trail(skis + i)
-sw a1, 4(sp)
+    lh a1, 12(a0) # skis[i].radius
 
-#i++
-lw a0, 0(sp)
-addi a0, a0, 1
-sw a0, 0(sp)
+    addi sp, sp, -2
+    sh a1, 0(sp)   #store skis[i].radius
 
-j LOOP
+    addi sp, sp, -4  #reserve skis + i 
+    sw a0, 0(sp)
+
+    lw a1, 26(sp)  #trails
+
+    jalr a1  #trail(skis + 1)
+ 
+    addi sp, sp, 4
+
+    lh a1, 0(sp) # skis[i].radius
+
+    addi sp, sp, 2
+
+    lw a2, 6(sp)
+    add a0, a0, a1  
+    add a2, a2, a0 # result += ...
+    sw a2, 6(sp)
+
+    lw a0, 2(sp)
+    addi a0, a0, 1  #i++
+    sw a0, 2(sp)
+
+    j loop
 
 END:
-# return result;
-lh a0, 4(sp)
-addi sp, sp, 8
+
+addi sp, sp, 6
+
+lh a0, 0(sp)
+
+addi sp, sp, 4
+
 lw ra, 0(sp)
 addi sp, sp, 4
+
 ret
+    
+    
+
 ########## YOUR CODE ENDS   HERE ##########
 
 call_off_piste:

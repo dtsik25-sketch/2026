@@ -34,7 +34,7 @@ StartSchool უნდა დაელოდოს რომ ყველა ს�
 * sem_t: სემაფორის ტიპის სტრუქტურა
 * int sem_init(sem_t *sem, int pshared, unsigned int value); -- initializes the unnamed semaphore at the address pointed to by sem. The value argument specifies the initial value for the semaphore.
 * int sem_destroy(sem_t *sem); -- destroys the unnamed semaphore at the address pointed to by sem.
-* int sem_post(sem_t *sem); -- increments (unlocks) the semaphore pointed to by sem.  If the semaphore's value consequently becomes greater than zero, then another process or thread blocked in a sem_wait(3) call will be woken up and proceed to lock the semaphore.
+* int sem_post(sem_t *sem); -- increments (unlocks) the semaphore pointed to by sem.  If the semaphore's value consequently becomes greater than zero, then another process or thread blocked in a sem_wait(3) call will be woke n up and proceed to lock the semaphore.
 * int sem_wait(sem_t *sem); -- decrements (locks) the semaphore pointed to by sem.  If the semaphore's value is greater than zero, then the decrement proceeds, and the function returns, immediately.  If the semaphore currently has the value zero, then the call blocks until either it becomes possible to perform the decrement (i.e., the semaphore value rises above zero), or a signal handler interrupts the call.
 #### pthread.h
 * pthread_t: ნაკატის ტიპის სტრუქტურა
